@@ -45,6 +45,7 @@ h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marca img{width:40px;height:40px;border-radius:8px;border:2px solid #fff}
 .marca b{font-family:Anton,sans-serif;font-weight:400;font-size:21px;letter-spacing:.02em;line-height:1}
+.marca b{white-space:nowrap}@media(max-width:430px){.marca b{font-size:17px}.marca small{font-size:9px}}
 .marca small{display:block;font-family:Oswald;font-size:11px;letter-spacing:.14em;opacity:.85}
 .barra nav{margin-left:auto;display:flex;gap:18px;font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .barra nav a{text-decoration:none;opacity:.9}.barra nav a:hover{opacity:1;text-decoration:underline}
@@ -166,6 +167,8 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 .confia .env{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;text-align:center}
 @media(max-width:820px){.mosaico{display:none}.hero p.lead .largo{display:none}.hero .sellos{display:none}.hero .env{padding-top:20px;padding-bottom:24px}section#productos{padding-top:28px}}
 .prod .foto img{cursor:zoom-in}
+.cinta.top{background:#1A1410;color:#F2B705}
+.ideas{margin:0 0 14px}.ideas b{display:block;font-family:Anton;font-weight:400;font-size:20px;margin-bottom:8px}.ideas>div{display:flex;gap:8px;flex-wrap:wrap}.ideas button{font:inherit;font-weight:800;font-size:14px;background:#F2B705;color:#1A1410;border:2px solid #1A1410;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}.ideas button:active{transform:scale(.96)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:80vh;border-radius:12px}.lb p{color:#fff;font-weight:700;margin-top:10px;text-align:center}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
@@ -187,13 +190,14 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
     <div class="ctas"><a class="wa" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Pedir por WhatsApp</a><a class="sec" href="#productos">Ver precios de hoy</a></div>
     <div class="sellos"><span class="sello">Fresca · mucha rotación</span><span class="sello">Entrega congelada</span><span class="sello">Garantía de cambio</span><span class="sello">Envío gratis en Nosara</span></div>
   </div>
-  <div class="mosaico" aria-hidden="true"><img src="fotos/chuleta.webp" alt=""><img src="fotos/costilla-cerdo.webp" alt=""><img src="fotos/posta.webp" alt=""><img src="fotos/bistec.webp" alt=""></div>
+  <div class="mosaico" aria-hidden="true"><img src="fotos/bistec.webp" alt=""><img src="fotos/costilla-riblet.webp" alt=""><img src="fotos/posta.webp" alt=""><img src="fotos/pescuezo.webp" alt=""></div>
 </div></div>
 
 <div class="promo" id="promoBar" hidden><div class="env"><b>🔥 PROMOCIÓN</b><span id="promoTxt"></span></div></div>
 
 <section id="productos"><div class="env">
   <div class="tit"><div><h2>Precios de hoy</h2><p>Precios por kilo salvo que se indique. Elija lo que quiere y le armamos el mensaje de WhatsApp.</p></div><span class="estado" id="estado">Cargando precios…</span></div>
+  <div class="ideas"><b>¿Qué cocina hoy?</b><div id="ideas"></div></div>
   <div class="filtros" id="filtros" role="tablist"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -231,7 +235,7 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
   <div><h3>CARNES EN NOSARA</h3><p>Cerdo, res y embutidos a domicilio en Nosara, Guanacaste. Calidad y economía.</p></div>
   <div><h3>PEDIDOS</h3><ul><li>WhatsApp <a data-wa href="#">7071-2023</a></li><li>Con un día de anticipación</li><li>SINPE o efectivo contra entrega</li></ul></div>
   <div><h3>SÍGANOS</h3><ul><li><a href="https://www.facebook.com/profile.php?id=61596905639478" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-</div><p style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Fotos ilustrativas — lengua: Béotien lambda (CC BY-SA 3.0); costilla riblet: robertorodriguex (CC BY-SA 2.0); vía Wikimedia Commons</p></footer>
+</div><p style="text-align:center;font-size:11px;opacity:.6;margin:14px 0 0">Fotos ilustrativas — lengua: Béotien lambda (CC BY-SA 3.0); cabeza: Derek Oyen (CC BY-SA 2.0, recortada); desmechar: Bortz60 (CC BY-SA 3.0); corazón: donza (CC BY 4.0, recortada); lomo aguja: pete (CC BY 2.0, recortada); vía Wikimedia Commons. Posta: Pexels. Molidas: Pixabay</p></footer>
 
 <div class="carrito" id="carrito" role="region" aria-label="Su pedido"><div class="res"><b id="cTot"></b><small id="cDet"></small></div><button class="vaciar" id="cVaciar" type="button">Vaciar</button><a class="wa" id="cEnviar" href="#" target="_blank" rel="noopener">Enviar pedido</a></div>
 <a class="flota" data-wa href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg></a>
@@ -239,9 +243,13 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 <script>
 /* Catálogo en vivo: lo escribe la app «Carnes en Nosara» en una hoja de Google pública (solo lectura). */
 const HOJA = '1D2h259TwEFyXOq2q7IyLTmUxWBltwpA-k7szdCWw3-A', TEL = '50670712023';
-const FOTOS = { 'posta-cerdo': 'posta', 'posta-cerdo-hueso': 'posta-hueso', 'chuleta-cerdo': 'chuleta', 'costilla-cerdo': 'costilla-cerdo', 'costilla-cerdo-trozos': 'costilla-cerdo', 'falda-cerdo': 'falda', 'costilla-res': 'costilla-res', 'bistec-res': 'bistec', 'molida-res': 'molida', 'hueso-sopa-res': 'hueso-sopa', 'hueso-pescuezo': 'pescuezo', 'higado': 'higado', 'bazo-rinon': 'bazo', 'salchichas': 'salchichas', 'salchichon': 'salchichon', 'chorizo-argentino': 'chorizo-argentino', 'chorizo-criollo': 'chorizo-criollo', 'chorizo-pollo': 'chorizo-pollo', 'chorizos': 'chorizo-criollo', 'rinon': 'rinon', 'costilla-cerdo-rivet': 'costilla-riblet', 'trocitos-cerdo': 'trocitos-cerdo', 'costilla-san-luis': 'costilla-san-luis', 'recorte-cerdo': 'recorte', 'trocitos-res': 'trocitos-res', 'mondongo': 'mondongo', 'lengua-res': 'lengua', 'mwo0fdle9ouot': 'pellejo', 'tocino-grasa': 'tocino', 'mortadela': 'mortadela' };
-const NUEVOS = ['costilla-cerdo-rivet', 'trocitos-cerdo', 'trocitos-res'];
-const UNI = { 'kg': { c: 'kg', paso: 0.5, ini: 1 }, '½ kg': { c: 'paquete de ½ kg', paso: 1, ini: 1, n: 'paq.' }, 'unidad': { c: 'unidad', paso: 1, ini: 1, n: 'u.' } };
+const FOTOS = { 'posta-cerdo': 'posta', 'posta-cerdo-hueso': 'posta-hueso', 'chuleta-cerdo': 'chuleta', 'costilla-cerdo': 'costilla-cerdo', 'costilla-cerdo-trozos': 'costilla-cerdo', 'falda-cerdo': 'falda', 'costilla-res': 'costilla-res', 'bistec-res': 'bistec', 'molida-res': 'molida', 'hueso-sopa-res': 'hueso-sopa', 'hueso-pescuezo': 'pescuezo', 'higado': 'higado', 'bazo-rinon': 'bazo', 'salchichas': 'salchichas', 'salchichon': 'salchichon', 'chorizo-argentino': 'chorizo-argentino', 'chorizo-criollo': 'chorizo-criollo', 'chorizo-pollo': 'chorizo-pollo', 'chorizos': 'chorizo-criollo', 'rinon': 'rinon', 'costilla-cerdo-rivet': 'costilla-riblet', 'trocitos-cerdo': 'trocitos-cerdo', 'costilla-san-luis': 'costilla-san-luis', 'recorte-cerdo': 'recorte', 'trocitos-res': 'trocitos-res', 'mondongo': 'mondongo', 'lengua-res': 'lengua', 'mwo0fdle9ouot': 'pellejo', 'tocino-grasa': 'tocino', 'mortadela': 'mortadela', 'mwwhhhzx6wvqk': 'molida-cerdo', 'mwwhjk428fo1x': 'cabeza', 'mx6ryk2jdk1m4': 'chuleta-pescuezo', 'mx6rzuqsrk7hk': 'pechuga', 'mwwhx4qz7qxwt': 'molida-5kg', 'hielo-bloque': 'hielo', 'mwwhui0usfwyj': 'desmechar', 'mwwhxzw8l6gk2': 'corazon', 'mwwhplb7xi1kp': 'aguja' };
+const NUEVOS = ['mx6rzuqsrk7hk', 'mx6ryk2jdk1m4'];
+/* Lo que más se pide (pedidos de la app, nov-dic 2026): va primero y con cinta. */
+const TOP = ['posta-cerdo', 'bistec-res', 'costilla-res', 'trocitos-res', 'molida-res', 'trocitos-cerdo', 'costilla-cerdo-rivet'];
+/* «¿Qué cocina hoy?»: un toque agrega lo de esa comida que esté disponible. */
+const IDEAS = { '🔥 Parrillada': ['costilla-cerdo-rivet', 'chorizo-argentino', 'posta-cerdo'], '🍲 Sopa': ['hueso-sopa-res', 'costilla-res'], '🧅 Encebollado': ['bistec-res', 'chuleta-cerdo'], '📅 La semana': ['molida-res', 'trocitos-cerdo', 'mx6rzuqsrk7hk'] };
+const UNI = { 'bolsa': { c: 'bolsa', paso: 1, ini: 1, n: 'bolsa' }, 'kg': { c: 'kg', paso: 0.5, ini: 1 }, '½ kg': { c: 'paquete de ½ kg', paso: 1, ini: 1, n: 'paq.' }, 'unidad': { c: 'unidad', paso: 1, ini: 1, n: 'u.' } };
 let PRODS = [], FILTRO = 'Todo'; const PED = {};
 try { Object.assign(PED, JSON.parse(localStorage.getItem('cen-pedido') || '{}')); } catch (e) {}
 const $ = s => document.querySelector(s);
@@ -279,20 +287,22 @@ function pintarPromo() {
 function pintarFiltros() {
   const cats = ['Todo'].concat([...new Set(PRODS.map(p => p.cat))]);
   if (PRODS.some(p => p.promo && !p.agotado)) cats.splice(1, 0, 'Promoción');
+  if (PRODS.some(p => TOP.includes(p.id) && !p.agotado)) cats.splice(1, 0, '⭐ Más pedidos');
   if (!cats.includes(FILTRO)) FILTRO = 'Todo';
   $('#filtros').innerHTML = cats.map(c => '<button type="button" role="tab" aria-selected="' + (c === FILTRO) + '" class="' + (c === FILTRO ? 'on' : '') + '" data-f="' + esc(c) + '">' + esc(c) + '</button>').join('');
 }
 function pintar() {
   let ps = PRODS.slice();
   if (FILTRO === 'Promoción') ps = ps.filter(p => p.promo && p.promo < p.precio && !p.agotado);
+  else if (FILTRO === '⭐ Más pedidos') ps = ps.filter(p => TOP.includes(p.id) && !p.agotado);
   else if (FILTRO !== 'Todo') ps = ps.filter(p => p.cat === FILTRO);
-  ps.sort((a, b) => (a.agotado - b.agotado) || (!!(b.promo && b.promo < b.precio) - !!(a.promo && a.promo < a.precio)) || 0);
+  ps.sort((a, b) => (a.agotado - b.agotado) || (!!(b.promo && b.promo < b.precio) - !!(a.promo && a.promo < a.precio)) || (TOP.includes(b.id) - TOP.includes(a.id)) || (TOP.includes(a.id) && TOP.includes(b.id) ? TOP.indexOf(a.id) - TOP.indexOf(b.id) : 0));
   $('#grid').innerHTML = ps.length ? ps.map(tarjeta).join('') : '<div class="vacio" style="grid-column:1/-1">Nada en esta sección por ahora.</div>';
 }
 function tarjeta(p) {
   const u = uni(p), f = FOTOS[p.id], enPromo = p.promo && p.promo < p.precio, q = PED[p.id] || 0;
   const foto = f ? '<img src="fotos/' + f + '.webp" alt="' + esc(p.nombre) + '" loading="lazy" width="560" height="560">' : '<div class="ph">' + esc(p.nombre) + '</div>';
-  const cinta = p.agotado ? '<span class="cinta ago">Agotado por ahora</span>' : enPromo ? '<span class="cinta promo">🔥 Promo</span>' : NUEVOS.includes(p.id) ? '<span class="cinta nuevo">¡Nuevo!</span>' : '';
+  const cinta = p.agotado ? '<span class="cinta ago">Agotado por ahora</span>' : enPromo ? '<span class="cinta promo">🔥 Promo</span>' : NUEVOS.includes(p.id) ? '<span class="cinta nuevo">¡Nuevo!</span>' : TOP.includes(p.id) ? '<span class="cinta top">⭐ Más pedido</span>' : '';
   const acc = p.agotado ? '<div class="acc"><span class="det">Vuelve pronto. Pregunte por WhatsApp.</span></div>'
     : q ? '<div class="acc"><button type="button" data-m="-1" data-id="' + esc(p.id) + '" aria-label="Menos ' + esc(p.nombre) + '">−</button><span class="cant">' + esc(num(q)) + ' ' + esc(u.n || 'kg') + '</span><button type="button" data-m="1" data-id="' + esc(p.id) + '" aria-label="Más ' + esc(p.nombre) + '">+</button></div>'
     : '<div class="acc"><button type="button" class="add" data-m="1" data-id="' + esc(p.id) + '">Agregar</button></div>';
@@ -312,7 +322,12 @@ function pintarCarrito() {
   $('#cDet').textContent = ids.map(id => { const p = PRODS.find(x => x.id === id); return p ? num(PED[id]) + ' ' + (uni(p).n || 'kg') + ' ' + p.nombre : ''; }).filter(Boolean).join(', ');
   $('#cEnviar').href = waUrl(textoPedido());
 }
+$('#ideas').innerHTML = Object.keys(IDEAS).map(k => '<button type="button" data-idea="' + esc(k) + '">' + esc(k) + '</button>').join('');
 document.addEventListener('click', e => {
+  const idea = e.target.closest('[data-idea]'); if (idea) {
+    IDEAS[idea.dataset.idea].forEach(id => { const p = PRODS.find(x => x.id === id); if (!p || p.agotado || PED[id]) return; PED[id] = uni(p).ini; medir('agregar', { id: p.id, nombre: p.nombre, valor: precio(p) * uni(p).ini }); });
+    pintar(); pintarCarrito(); return;
+  }
   const f = e.target.closest('[data-f]'); if (f) { FILTRO = f.dataset.f; pintarFiltros(); pintar(); return; }
   const m = e.target.closest('[data-m]'); if (m) {
     const p = PRODS.find(x => x.id === m.dataset.id); if (!p || p.agotado) return; const u = uni(p), d = Number(m.dataset.m);
