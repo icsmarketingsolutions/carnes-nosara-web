@@ -97,6 +97,7 @@ section{padding:56px 0;scroll-margin-top:60px}
 .prod .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .prod h3{font-size:18px;font-weight:600;color:var(--tinta)}
 .prod .det{font-size:13px;color:var(--tinta2)}
+.prod .etq{position:absolute;left:8px;right:8px;bottom:8px;width:fit-content;max-width:calc(100% - 16px);background:rgba(26,20,16,.82);color:#fff;font-size:12.5px;font-weight:600;line-height:1.25;padding:5px 10px;border-radius:10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none}
 .prod .precio{padding-top:2px;display:flex;flex-direction:column;gap:2px}
 .prod .precio .ahora{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:3px}
 .prod .precio .ahora b{white-space:nowrap}
@@ -291,13 +292,14 @@ function pintar() {
 }
 function tarjeta(p) {
   const u = uni(p), f = FOTOS[p.id], enPromo = p.promo && p.promo < p.precio, q = PED[p.id] || 0;
+  const det = [p.detalle, enPromo ? p.nota : ''].filter(Boolean).join(' · ');
   const foto = f ? '<img src="fotos/' + f + '.webp" alt="' + esc(p.nombre) + '" loading="lazy" width="560" height="560">' : '<div class="ph">' + esc(p.nombre) + '</div>';
   const cinta = p.agotado ? '<span class="cinta ago">Agotado por ahora</span>' : enPromo ? '<span class="cinta promo">🔥 Promo</span>' : NUEVOS.includes(p.id) ? '<span class="cinta nuevo">¡Nuevo!</span>' : TOP.includes(p.id) ? '<span class="cinta top">⭐ Más pedido</span>' : '';
   const acc = p.agotado ? '<div class="acc"><span class="det">Vuelve pronto. Pregunte por WhatsApp.</span></div>'
     : q ? '<div class="acc"><button type="button" data-m="-1" data-id="' + esc(p.id) + '" aria-label="Menos ' + esc(p.nombre) + '">−</button><span class="cant">' + esc(num(q)) + ' ' + esc(u.n || 'kg') + '</span><button type="button" data-m="1" data-id="' + esc(p.id) + '" aria-label="Más ' + esc(p.nombre) + '">+</button></div>'
     : '<div class="acc"><button type="button" class="add" data-m="1" data-id="' + esc(p.id) + '">Agregar</button></div>';
-  return '<article class="prod' + (p.agotado ? ' agotado' : '') + '"><div class="foto">' + foto + cinta + '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' +
-    '<div class="precio' + (enPromo ? ' oferta' : '') + '">' + (enPromo ? '<span class="antes"><s>' + money(p.precio) + '</s><em>−' + money(p.precio - p.promo) + '</em></span>' : '') + '<span class="ahora"><b>' + money(precio(p)) + '</b><small>/' + esc(u.c) + '</small></span></div>' + (p.detalle ? '<div class="det">' + esc(p.detalle) + '</div>' : '') + (enPromo && p.nota ? '<div class="det">' + esc(p.nota) + '</div>' : '') + acc + '</div></article>';
+  return '<article class="prod' + (p.agotado ? ' agotado' : '') + '"><div class="foto">' + foto + cinta + (det ? '<span class="etq">' + esc(det) + '</span>' : '') + '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' +
+    '<div class="precio' + (enPromo ? ' oferta' : '') + '">' + (enPromo ? '<span class="antes"><s>' + money(p.precio) + '</s><em>−' + money(p.precio - p.promo) + '</em></span>' : '') + '<span class="ahora"><b>' + money(precio(p)) + '</b><small>/' + esc(u.c) + '</small></span></div>' + acc + '</div></article>';
 }
 function total() { return Object.entries(PED).reduce((s, [id, q]) => { const p = PRODS.find(x => x.id === id); return s + (p ? precio(p) * q : 0); }, 0); }
 function textoPedido() {
