@@ -103,10 +103,14 @@ section{padding:56px 0;scroll-margin-top:60px}
 .prod .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .prod h3{font-size:18px;font-weight:600;color:var(--tinta)}
 .prod .det{font-size:13px;color:var(--tinta2)}
-.prod .precio{margin-top:auto;padding-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.prod .precio b{font-family:Anton;font-weight:400;font-size:26px;color:var(--rojo);letter-spacing:.01em}
-.prod .precio s{color:var(--tinta2);font-size:14px}
-.prod .precio small{font-size:13px;color:var(--tinta2)}
+.prod .precio{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:2px}
+.prod .precio .ahora{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:3px}
+.prod .precio .ahora b{white-space:nowrap}
+.prod .precio b{font-family:Anton;font-weight:400;font-size:26px;color:var(--rojo);letter-spacing:.01em;line-height:1.1}
+.prod .precio small{font-size:14px;font-weight:600;color:var(--tinta2)}
+.prod .precio .antes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--tinta2)}
+.prod .precio .antes s{text-decoration-thickness:1.5px}
+.prod .precio .antes em{font-style:normal;font-weight:700;font-size:12px;background:var(--rojo);color:#fff;border-radius:999px;padding:1px 8px}
 .prod .acc{display:flex;align-items:center;gap:6px;margin-top:8px}
 .prod .acc button{width:36px;height:36px;border-radius:10px;border:2px solid var(--tinta);background:#fff;font-size:20px;font-weight:700;cursor:pointer;line-height:1;color:var(--tinta)}
 .prod .acc .cant{min-width:56px;text-align:center;font-weight:700;font-size:15px}
@@ -307,7 +311,7 @@ function tarjeta(p) {
     : q ? '<div class="acc"><button type="button" data-m="-1" data-id="' + esc(p.id) + '" aria-label="Menos ' + esc(p.nombre) + '">−</button><span class="cant">' + esc(num(q)) + ' ' + esc(u.n || 'kg') + '</span><button type="button" data-m="1" data-id="' + esc(p.id) + '" aria-label="Más ' + esc(p.nombre) + '">+</button></div>'
     : '<div class="acc"><button type="button" class="add" data-m="1" data-id="' + esc(p.id) + '">Agregar</button></div>';
   return '<article class="prod' + (p.agotado ? ' agotado' : '') + '"><div class="foto">' + foto + cinta + '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' + (p.detalle ? '<div class="det">' + esc(p.detalle) + '</div>' : '') + (enPromo && p.nota ? '<div class="det">' + esc(p.nota) + '</div>' : '') +
-    '<div class="precio"><b>' + money(precio(p)) + '</b>' + (enPromo ? '<s>' + money(p.precio) + '</s>' : '') + '<small>/ ' + esc(u.c) + '</small></div>' + acc + '</div></article>';
+    '<div class="precio' + (enPromo ? ' oferta' : '') + '">' + (enPromo ? '<span class="antes"><s>' + money(p.precio) + '</s><em>−' + money(p.precio - p.promo) + '</em></span>' : '') + '<span class="ahora"><b>' + money(precio(p)) + '</b><small>/' + esc(u.c) + '</small></span></div>' + acc + '</div></article>';
 }
 function total() { return Object.entries(PED).reduce((s, [id, q]) => { const p = PRODS.find(x => x.id === id); return s + (p ? precio(p) * q : 0); }, 0); }
 function textoPedido() {
