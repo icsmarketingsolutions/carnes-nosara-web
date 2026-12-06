@@ -97,7 +97,7 @@ section{padding:56px 0;scroll-margin-top:60px}
 .prod .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .prod h3{font-size:18px;font-weight:600;color:var(--tinta)}
 .prod .det{font-size:13px;color:var(--tinta2)}
-.prod .precio{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:2px}
+.prod .precio{padding-top:2px;display:flex;flex-direction:column;gap:2px}
 .prod .precio .ahora{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:3px}
 .prod .precio .ahora b{white-space:nowrap}
 .prod .precio b{font-family:Anton;font-weight:400;font-size:26px;color:var(--rojo);letter-spacing:.01em;line-height:1.1}
@@ -105,7 +105,7 @@ section{padding:56px 0;scroll-margin-top:60px}
 .prod .precio .antes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--tinta2)}
 .prod .precio .antes s{text-decoration-thickness:1.5px}
 .prod .precio .antes em{font-style:normal;font-weight:700;font-size:12px;background:var(--rojo);color:#fff;border-radius:999px;padding:1px 8px}
-.prod .acc{display:flex;align-items:center;gap:6px;margin-top:8px}
+.prod .acc{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px}
 .prod .acc button{width:36px;height:36px;border-radius:10px;border:2px solid var(--tinta);background:#fff;font-size:20px;font-weight:700;cursor:pointer;line-height:1;color:var(--tinta)}
 .prod .acc .cant{min-width:56px;text-align:center;font-weight:700;font-size:15px}
 .prod .acc .add{flex:1;width:auto;font-family:Oswald;font-size:14px;letter-spacing:.05em;text-transform:uppercase;background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
@@ -268,10 +268,9 @@ function cargar() {
 function leer(r) {
   if (!r || r.status === 'error') throw 0;
   const cols = r.table.cols.map(c => c.label), filas = r.table.rows.map(x => { const o = {}; x.c.forEach((c, i) => o[cols[i]] = c ? c.v : null); return o; });
-  const act = filas.map(o => o.actualizado).find(Boolean);
   PRODS = filas.filter(o => o.id && o.nombre && o.precio > 0).map(o => ({ id: String(o.id), nombre: String(o.nombre), cat: o.categoria || 'Otros', unidad: o.unidad || 'kg', precio: Number(o.precio), promo: Number(o.precioPromo) || 0, hasta: o.promoHasta || '', agotado: o.estado === 'agotado', detalle: o.detalle || '', nota: o.notaPromo || '', orden: Number(o.orden) || 0 }));
   Object.keys(PED).forEach(id => { const p = PRODS.find(x => x.id === id); if (!p || p.agotado) delete PED[id]; });
-  $('#estado').textContent = act ? 'Actualizado ' + new Date(act).toLocaleString('es-CR', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) : '';
+  $('#estado').textContent = '';
   pintarFiltros(); pintar(); pintarCarrito();
 }
 function fallo() { $('#estado').textContent = ''; $('#grid').innerHTML = '<div class="vacio" style="grid-column:1/-1">No pudimos cargar los precios en este momento. <a data-wa href="' + esc(waUrl('¡Hola! ¿Me pasa la lista de precios de hoy?')) + '" target="_blank" rel="noopener"><b>Pídanos la lista por WhatsApp</b></a>.</div>'; }
@@ -297,8 +296,8 @@ function tarjeta(p) {
   const acc = p.agotado ? '<div class="acc"><span class="det">Vuelve pronto. Pregunte por WhatsApp.</span></div>'
     : q ? '<div class="acc"><button type="button" data-m="-1" data-id="' + esc(p.id) + '" aria-label="Menos ' + esc(p.nombre) + '">−</button><span class="cant">' + esc(num(q)) + ' ' + esc(u.n || 'kg') + '</span><button type="button" data-m="1" data-id="' + esc(p.id) + '" aria-label="Más ' + esc(p.nombre) + '">+</button></div>'
     : '<div class="acc"><button type="button" class="add" data-m="1" data-id="' + esc(p.id) + '">Agregar</button></div>';
-  return '<article class="prod' + (p.agotado ? ' agotado' : '') + '"><div class="foto">' + foto + cinta + '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' + (p.detalle ? '<div class="det">' + esc(p.detalle) + '</div>' : '') + (enPromo && p.nota ? '<div class="det">' + esc(p.nota) + '</div>' : '') +
-    '<div class="precio' + (enPromo ? ' oferta' : '') + '">' + (enPromo ? '<span class="antes"><s>' + money(p.precio) + '</s><em>−' + money(p.precio - p.promo) + '</em></span>' : '') + '<span class="ahora"><b>' + money(precio(p)) + '</b><small>/' + esc(u.c) + '</small></span></div>' + acc + '</div></article>';
+  return '<article class="prod' + (p.agotado ? ' agotado' : '') + '"><div class="foto">' + foto + cinta + '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' +
+    '<div class="precio' + (enPromo ? ' oferta' : '') + '">' + (enPromo ? '<span class="antes"><s>' + money(p.precio) + '</s><em>−' + money(p.precio - p.promo) + '</em></span>' : '') + '<span class="ahora"><b>' + money(precio(p)) + '</b><small>/' + esc(u.c) + '</small></span></div>' + (p.detalle ? '<div class="det">' + esc(p.detalle) + '</div>' : '') + (enPromo && p.nota ? '<div class="det">' + esc(p.nota) + '</div>' : '') + acc + '</div></article>';
 }
 function total() { return Object.entries(PED).reduce((s, [id, q]) => { const p = PRODS.find(x => x.id === id); return s + (p ? precio(p) * q : 0); }, 0); }
 function textoPedido() {
