@@ -69,14 +69,8 @@ h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
 .mosaico img{border-radius:14px;border:4px solid #fff;aspect-ratio:1;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .mosaico img:nth-child(2){transform:translateY(18px)}.mosaico img:nth-child(3){transform:translateY(-8px)}
 @media(max-width:820px){.mosaico{grid-template-columns:repeat(4,1fr);transform:none}.mosaico img{border-width:3px}.mosaico img:nth-child(n){transform:none}}
-.sellos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.sello{font-family:Oswald;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px}
 
 /* promo */
-.promo{background:var(--tinta);color:#fff}
-.promo .env{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.promo b{font-family:Anton;font-weight:400;font-size:22px;color:var(--oro);letter-spacing:.02em}
-.promo span{font-size:15px}
 
 /* secciones */
 section{padding:56px 0;scroll-margin-top:60px}
@@ -168,8 +162,9 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 .carrito.on ~ .flota{display:none}
 /* franja de confianza + lightbox (30-nov) */
 .confia{background:var(--oro);color:var(--tinta);font-family:Oswald;font-weight:700;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
-.confia .env{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;text-align:center}
-@media(max-width:820px){.mosaico{display:none}.hero p.lead .largo{display:none}.hero .sellos{display:none}.hero .env{padding-top:20px;padding-bottom:24px}section#productos{padding-top:28px}}
+.confia .env{display:flex;justify-content:center;gap:6px 22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;text-align:center}
+@media(max-width:430px){.confia{font-size:13px}.confia .env{gap:4px 12px;flex-wrap:nowrap;white-space:nowrap}}
+@media(max-width:820px){.mosaico{display:none}.hero .env{padding-top:22px;padding-bottom:24px}.hero .ctas .sec{display:none}.hero h1{font-size:44px}.hero p.lead{margin:10px 0 16px}section#productos{padding-top:28px}}
 .prod .foto img{cursor:zoom-in}
 .cinta.top{background:#1A1410;color:#F2B705}
 .ideas{margin:0 0 14px}.ideas b{display:block;font-family:Anton;font-weight:400;font-size:20px;margin-bottom:8px}.ideas>div{display:flex;gap:8px;flex-wrap:wrap}.ideas button{font:inherit;font-weight:800;font-size:14px;background:#F2B705;color:#1A1410;border:2px solid #1A1410;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}.ideas button:active{transform:scale(.96)}
@@ -185,19 +180,16 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
   <a class="wa" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>7071-2023</a>
 </div></header>
 
-<div class="confia"><div class="env"><span>🚚 Solo a domicilio, envío gratis en Nosara</span><span>💵 Paga al recibir</span><span>✅ Garantía: si no le gusta, se lo cambiamos</span></div></div>
+<div class="confia"><div class="env"><span>🚚 Envío gratis</span><span>💵 Paga al recibir</span><span>✅ Garantía</span></div></div>
 
 <div class="hero"><div class="env">
   <div>
-    <h1>Calidad y economía, <em>directo a su casa</em></h1>
-    <p class="lead">Cerdo y res fresca, entregada <b>congelada</b> en su casa. Pida hoy por WhatsApp y se la llevamos mañana.<span class="largo"> Mucha rotación: no se queda guardada semanas. El día de entrega depende de la ruta de su zona.</span></p>
+    <h1>Calidad y economía,<br><em>directo a su casa</em></h1>
+    <p class="lead">Cerdo y res congelada. Pida hoy por WhatsApp y se la llevamos <b>mañana</b>.</p>
     <div class="ctas"><a class="wa" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Pedir por WhatsApp</a><a class="sec" href="#productos">Ver precios de hoy</a></div>
-    <div class="sellos"><span class="sello">Fresca · mucha rotación</span><span class="sello">Entrega congelada</span><span class="sello">Garantía de cambio</span><span class="sello">Envío gratis en Nosara</span></div>
   </div>
   <div class="mosaico" aria-hidden="true"><img src="fotos/bistec.webp" alt=""><img src="fotos/costilla-riblet.webp" alt=""><img src="fotos/posta.webp" alt=""><img src="fotos/pescuezo.webp" alt=""></div>
 </div></div>
-
-<div class="promo" id="promoBar" hidden><div class="env"><b>🔥 PROMOCIÓN</b><span id="promoTxt"></span></div></div>
 
 <section id="productos"><div class="env">
   <div class="tit"><div><h2>Precios de hoy</h2><p>Precios por kilo salvo que se indique. Elija lo que quiere y le armamos el mensaje de WhatsApp.</p></div><span class="estado" id="estado">Cargando precios…</span></div>
@@ -280,14 +272,9 @@ function leer(r) {
   PRODS = filas.filter(o => o.id && o.nombre && o.precio > 0).map(o => ({ id: String(o.id), nombre: String(o.nombre), cat: o.categoria || 'Otros', unidad: o.unidad || 'kg', precio: Number(o.precio), promo: Number(o.precioPromo) || 0, hasta: o.promoHasta || '', agotado: o.estado === 'agotado', detalle: o.detalle || '', nota: o.notaPromo || '', orden: Number(o.orden) || 0 }));
   Object.keys(PED).forEach(id => { const p = PRODS.find(x => x.id === id); if (!p || p.agotado) delete PED[id]; });
   $('#estado').textContent = act ? 'Actualizado ' + new Date(act).toLocaleString('es-CR', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) : '';
-  pintarPromo(); pintarFiltros(); pintar(); pintarCarrito();
+  pintarFiltros(); pintar(); pintarCarrito();
 }
 function fallo() { $('#estado').textContent = ''; $('#grid').innerHTML = '<div class="vacio" style="grid-column:1/-1">No pudimos cargar los precios en este momento. <a data-wa href="' + esc(waUrl('¡Hola! ¿Me pasa la lista de precios de hoy?')) + '" target="_blank" rel="noopener"><b>Pídanos la lista por WhatsApp</b></a>.</div>'; }
-function pintarPromo() {
-  const ps = PRODS.filter(p => p.promo && p.promo < p.precio && !p.agotado);
-  $('#promoBar').hidden = !ps.length;
-  $('#promoTxt').textContent = ps.map(p => p.nombre + ' a ' + money(p.promo) + '/' + uni(p).c + ' (antes ' + money(p.precio) + ')').join(' · ') + ' — por tiempo limitado.';
-}
 function pintarFiltros() {
   const cats = ['Todo'].concat([...new Set(PRODS.map(p => p.cat))]);
   if (PRODS.some(p => p.promo && !p.agotado)) cats.splice(1, 0, 'Promoción');
