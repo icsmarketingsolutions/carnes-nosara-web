@@ -117,8 +117,8 @@ section{padding:56px 0;scroll-margin-top:60px}
 
 /* así trabajamos */
 .como{background:var(--crema2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:900px){.pasos{grid-template-columns:1fr 1fr}}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
 @media(max-width:520px){.pasos{grid-template-columns:1fr}}
 .paso{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px}
 .paso .n{width:44px;height:44px;border-radius:12px;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
@@ -129,20 +129,6 @@ section{padding:56px 0;scroll-margin-top:60px}
 .garantia h3{font-family:Anton;font-weight:400;font-size:26px}
 .garantia p{opacity:.95;max-width:46em}
 
-/* consejos */
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:820px){.tips{grid-template-columns:1fr}}
-.tip{border-left:5px solid var(--rojo);background:var(--crema2);padding:16px 18px;border-radius:0 14px 14px 0}
-.tip h3{font-size:18px;margin-bottom:6px}
-.tip p,.tip li{font-size:14.5px;color:var(--tinta2)}
-.tip ul{padding-left:18px}
-
-/* preguntas */
-details.faq{background:var(--crema2);border:1px solid var(--linea);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-details.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
-details.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--rojo)}
-details.faq[open] summary::after{content:"–"}
-details.faq p{margin-top:8px;color:var(--tinta2)}
 
 /* pie */
 footer{background:var(--tinta);color:#e9dfcb;padding:40px 0 110px}
@@ -168,7 +154,6 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 @media(max-width:820px){.mosaico{display:none}.hero .env{padding-top:22px;padding-bottom:24px}.hero .ctas .sec{display:none}.hero h1{font-size:44px}.hero p.lead{margin:10px 0 16px}section#productos{padding-top:28px}}
 .prod .foto img{cursor:zoom-in}
 .cinta.top{background:#1A1410;color:#F2B705}
-.ideas{margin:0 0 14px}.ideas b{display:block;font-family:Anton;font-weight:400;font-size:20px;margin-bottom:8px}.ideas>div{display:flex;gap:8px;flex-wrap:wrap}.ideas button{font:inherit;font-weight:800;font-size:14px;background:#F2B705;color:#1A1410;border:2px solid #1A1410;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}.ideas button:active{transform:scale(.96)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:80vh;border-radius:12px}.lb p{color:#fff;font-weight:700;margin-top:10px;text-align:center}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
@@ -177,7 +162,7 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 <body>
 <header class="barra"><div class="env">
   <a class="marca" href="#"><img src="logo.png" alt="" width="40" height="40"><span><b>CARNES EN NOSARA</b><small>CERDO · RES · EMBUTIDOS</small></span></a>
-  <nav><a href="#productos">Productos</a><a href="#como">Así trabajamos</a><a href="#consejos">Consejos</a><a href="#preguntas">Preguntas</a></nav>
+  <nav><a href="#productos">Precios de hoy</a><a href="#como">Cómo pedir</a></nav>
   <a class="wa" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>7071-2023</a>
 </div></header>
 
@@ -194,38 +179,18 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 
 <section id="productos"><div class="env">
   <div class="tit"><div><h2>Precios de hoy</h2><p>Precios por kilo salvo que se indique. Elija lo que quiere y le armamos el mensaje de WhatsApp.</p></div><span class="estado" id="estado">Cargando precios…</span></div>
-  <div class="ideas"><b>¿Qué cocina hoy?</b><div id="ideas"></div></div>
   <div class="filtros" id="filtros" role="tablist"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section class="como" id="como"><div class="env">
-  <div class="tit"><h2>Así trabajamos</h2><p>Sin vueltas: usted pide, nosotros se lo llevamos.</p></div>
+  <div class="tit"><h2>Cómo pedir</h2><p>Usted elige, nosotros se lo llevamos.</p></div>
   <div class="pasos">
-    <div class="paso"><div class="n display">1</div><h3>Pida por WhatsApp</h3><p>Escríbanos al 7071-2023 o arme su pedido aquí. Le confirmamos el pedido, el total y la hora de entrega.</p></div>
-    <div class="paso"><div class="n display">2</div><h3>Fresca, con rotación</h3><p>Movemos producto todas las semanas: no se queda guardado por semanas en bodega.</p></div>
-    <div class="paso"><div class="n display">3</div><h3>Llega congelada</h3><p>Se guarda y se entrega congelada, lista para pasar directo a su congelador.</p></div>
-    <div class="paso"><div class="n display">4</div><h3>Pague al recibir</h3><p>SINPE Móvil o efectivo contra entrega. El envío es sin costo en Nosara.</p></div>
+    <div class="paso"><div class="n display">1</div><h3>Elija sus cortes</h3><p>Toque los productos de arriba y envíe el pedido por WhatsApp. Le confirmamos el total.</p></div>
+    <div class="paso"><div class="n display">2</div><h3>Envío express gratis</h3><p>Se lo llevamos a su casa en Nosara, Guiones, Garza y Barco Quebrado.</p></div>
+    <div class="paso"><div class="n display">3</div><h3>Pague al recibir</h3><p>SINPE Móvil o efectivo, cuando le llega el pedido.</p></div>
   </div>
   <div class="garantia"><div class="escudo" aria-hidden="true">🛡️</div><div><h3>GARANTÍA: SI NO LE GUSTA, SE LO CAMBIAMOS</h3><p>Si algo no le parece, avísenos por WhatsApp y se lo cambiamos. Y si prefiere devolverlo, le devolvemos su dinero.</p></div></div>
-</div></section>
-
-<section id="consejos"><div class="env">
-  <div class="tit"><h2>Consejos de la casa</h2></div>
-  <div class="tips">
-    <div class="tip"><h3>Cómo descongelar</h3><ul><li><b>En la refri</b>, la noche antes: la mejor forma. La carne nunca pasa de 5&nbsp;°C.</li><li><b>Directo a la cocción</b>: cocínela congelada, con unos minutos más.</li><li><b>En agua con hielo</b>, en su bolsa cerrada, solo si el agua se mantiene bajo 5&nbsp;°C.</li><li><b>Nunca a temperatura ambiente</b> (ni en la mesa ni en agua del tubo): por fuera pasa de 5&nbsp;°C y entra en la zona de peligro mientras por dentro sigue congelada.</li></ul></div>
-    <div class="tip"><h3>¿Cuánto compro?</h3><ul><li>Sin hueso (posta, trocitos, molida): 200–250 g por persona.</li><li>Con hueso (costilla, pescuezo): 350–400 g por persona.</li><li>Sopa: 1 a 1,5 kg de hueso rinde 5–6 platos.</li></ul></div>
-    <div class="tip"><h3>Bistec encebollado en 20 min</h3><p>Dore 1 kg de bistec 2–3 min por lado, sofría 2 cebollas y ajo en el mismo sartén, vuelva la carne, tape 5 min y listo. Con arroz, frijoles y maduro.</p></div>
-  </div>
-</div></section>
-
-<section id="preguntas" style="padding-top:0"><div class="env">
-  <div class="tit"><h2>Preguntas frecuentes</h2></div>
-  <details class="faq"><summary>¿Con cuánto tiempo tengo que pedir?</summary><p>Pida cuando quiera: tenemos envío express gratis en Nosara, Guiones, Garza, Barco Quebrado y alrededores. Al confirmar su pedido por WhatsApp le decimos la hora de entrega.</p></details>
-  <details class="faq"><summary>¿Cobran el envío?</summary><p>No. La entrega a domicilio en Nosara es sin costo.</p></details>
-  <details class="faq"><summary>¿Cómo pago?</summary><p>SINPE Móvil o efectivo, al recibir su pedido.</p></details>
-  <details class="faq"><summary>¿Por qué la carne llega congelada?</summary><p>Porque así se conserva mejor desde que sale hasta su casa. Movemos producto todas las semanas: es fresca, y congelada se mantiene así hasta que la cocine.</p></details>
-  <details class="faq"><summary>¿Y si algo no me gusta?</summary><p>Escríbanos. Se lo cambiamos, y si prefiere devolverlo, le devolvemos su dinero.</p></details>
 </div></section>
 
 <footer><div class="env">
@@ -245,7 +210,6 @@ const NUEVOS = ['mx6rzuqsrk7hk', 'mx6ryk2jdk1m4'];
 /* Lo que más se pide (pedidos de la app, nov-dic 2026): va primero y con cinta. */
 const TOP = ['posta-cerdo', 'bistec-res', 'costilla-res', 'trocitos-res', 'molida-res', 'trocitos-cerdo', 'costilla-cerdo-rivet'];
 /* «¿Qué cocina hoy?»: un toque agrega lo de esa comida que esté disponible. */
-const IDEAS = { '🔥 Parrillada': ['costilla-cerdo-rivet', 'chorizo-argentino', 'posta-cerdo'], '🍲 Sopa': ['hueso-sopa-res', 'costilla-res'], '🧅 Encebollado': ['bistec-res', 'higado'], '📅 La semana': ['molida-res', 'trocitos-cerdo', 'mx6rzuqsrk7hk'] };
 const UNI = { 'bolsa': { c: 'bolsa', paso: 1, ini: 1, n: 'bolsa' }, 'kg': { c: 'kg', paso: 0.5, ini: 1 }, '½ kg': { c: 'paquete de ½ kg', paso: 1, ini: 1, n: 'paq.' }, 'unidad': { c: 'unidad', paso: 1, ini: 1, n: 'u.' } };
 let PRODS = [], FILTRO = 'Todo'; const PED = {};
 try { Object.assign(PED, JSON.parse(localStorage.getItem('cen-pedido') || '{}')); } catch (e) {}
@@ -314,12 +278,7 @@ function pintarCarrito() {
   $('#cDet').textContent = ids.map(id => { const p = PRODS.find(x => x.id === id); return p ? num(PED[id]) + ' ' + (uni(p).n || 'kg') + ' ' + p.nombre : ''; }).filter(Boolean).join(', ');
   $('#cEnviar').href = waUrl(textoPedido());
 }
-$('#ideas').innerHTML = Object.keys(IDEAS).map(k => '<button type="button" data-idea="' + esc(k) + '">' + esc(k) + '</button>').join('');
 document.addEventListener('click', e => {
-  const idea = e.target.closest('[data-idea]'); if (idea) {
-    IDEAS[idea.dataset.idea].forEach(id => { const p = PRODS.find(x => x.id === id); if (!p || p.agotado || PED[id]) return; PED[id] = uni(p).ini; medir('agregar', { id: p.id, nombre: p.nombre, valor: precio(p) * uni(p).ini }); });
-    pintar(); pintarCarrito(); return;
-  }
   const f = e.target.closest('[data-f]'); if (f) { FILTRO = f.dataset.f; pintarFiltros(); pintar(); return; }
   const m = e.target.closest('[data-m]'); if (m) {
     const p = PRODS.find(x => x.id === m.dataset.id); if (!p || p.agotado) return; const u = uni(p), d = Number(m.dataset.m);
