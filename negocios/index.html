@@ -273,6 +273,30 @@ function botones(id) {
     ? '<div class="cant"><button type="button" data-m="-1" data-id="' + id + '" aria-label="Quitar ' + p.nombre + '">−</button><label><input type="text" inputmode="decimal" maxlength="5" data-id="' + id + '" value="' + num(q) + '" aria-label="Cantidad de ' + p.nombre + '">' + (q === 1 ? u.n : u.nn) + '</label><button type="button" data-m="1" data-id="' + id + '" aria-label="Más ' + p.nombre + '">+</button></div>'
     : '<button type="button" class="add" data-m="1" data-id="' + id + '" aria-label="Agregar ' + p.nombre + '">Agregar</button>';
 }
+/* ---------- El pedido cae también en la app ----------
+   Igual que en la página principal (../index.html): WhatsApp se abre como siempre y, a la vez, el pedido
+   entra a la app con el mismo código. Si falla la señal se reintenta al volver; WhatsApp no depende de esto.
+   Claves propias (cen-neg-…) para no mezclarse con el carrito de la página principal. */
+const API = window.CEN_API || 'https://kyuqzzxmsvczanfphgap.supabase.co/functions/v1/pedidos-web', VENCE = 12 * 36e5;
+const leerJ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const ponerJ = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
+let CLAVE = null;
+/* La misma clave mientras sea el mismo pedido (12 h): tocar dos veces no lo repite. */
+function clavePedido() {
+  if (!CLAVE) CLAVE = leerJ('cen-neg-clave');
+  if (!CLAVE || Date.now() - CLAVE.t > VENCE) { CLAVE = { c: uuid(), t: Date.now() }; ponerJ('cen-neg-clave', CLAVE); }
+  return CLAVE.c;
+}
+function mandarALaApp(p) {
+  ponerJ('cen-neg-porenviar', p);
+  fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas }), keepalive: true })
+    .then(r => { const q = leerJ('cen-neg-porenviar'); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-neg-porenviar', null); }).catch(() => {});
+}
+function reintentar() { const p = leerJ('cen-neg-porenviar'); if (!p) return; if (Date.now() - p.t > VENCE) ponerJ('cen-neg-porenviar', null); else mandarALaApp(p); }
+addEventListener('online', reintentar);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reintentar(); });
+
 const total = () => [...PED].reduce((s, [id, q]) => s + PRODS[id].precio * q, 0);
 const linea = ([id, q]) => num(q) + ' ' + UNI[PRODS[id].u][q === 1 ? 'n' : 'nn'] + ' ' + PRODS[id].enPedido;
 function barra() {
@@ -281,7 +305,7 @@ function barra() {
   if (!PED.size) return;
   $('#pTot').textContent = money(total());
   $('#pDet').textContent = PED.size + (PED.size === 1 ? ' producto: ' : ' productos: ') + [...PED].map(linea).join(', ');
-  $('#pEnviar').href = 'https://wa.me/50670712023?text=' + encodeURIComponent('Hola, tengo un negocio y quiero pedir:\n' + [...PED].map(l => '• ' + linea(l)).join('\n') + '\nTotal aproximado: ' + money(total()) + '\n\nMi negocio es: \nUbicación: \n¿Para qué día?: ');
+  $('#pEnviar').href = 'https://wa.me/50670712023?text=' + encodeURIComponent('Hola, tengo un negocio y quiero pedir:\n' + [...PED].map(l => '• ' + linea(l)).join('\n') + '\nTotal aproximado: ' + money(total()) + '\n\nMi negocio es: \nUbicación: \n¿Para qué día?: \n\nPedido web ' + clavePedido().slice(0, 4).toUpperCase());
 }
 function poner(id, q) {
   q = PRODS[id].u === 'kg' ? Math.round(q * 100) / 100 : Math.round(q);
@@ -289,7 +313,7 @@ function poner(id, q) {
   if (!antes && q > 0) medir('agregar', { id, nombre: PRODS[id].nombre, valor: PRODS[id].precio * q });
   botones(id); barra();
 }
-Object.keys(PRODS).forEach(botones); barra();
+Object.keys(PRODS).forEach(botones); barra(); reintentar();
 
 const contacto = () => { medir('contacto'); try { fbq('trackCustom', 'ContactoNegocio'); } catch (_) {} };
 document.addEventListener('click', e => {
@@ -297,8 +321,8 @@ document.addEventListener('click', e => {
   if (b) {
     const { id, m } = b.dataset; poner(id, Math.max(0, (PED.get(id) || 0) + Number(m)));
     const acc = document.querySelector('[data-acc="' + id + '"]'); (acc.querySelector('[data-m="' + m + '"]') || acc.querySelector('button')).focus({ preventScroll: true });
-  } else if (e.target.closest('#pVaciar')) { const ids = [...PED.keys()]; PED.clear(); ids.forEach(botones); barra(); }
-  else if (e.target.closest('#pEnviar')) { medir('pedido', { valor: total(), n: PED.size, ids: [...PED.keys()] }); contacto(); }
+  } else if (e.target.closest('#pVaciar')) { const ids = [...PED.keys()]; PED.clear(); CLAVE = null; ponerJ('cen-neg-clave', null); ids.forEach(botones); barra(); }
+  else if (e.target.closest('#pEnviar')) { mandarALaApp({ clave: clavePedido(), lineas: [...PED].map(([id, cant]) => ({ id, cant })), t: Date.now() }); medir('pedido', { valor: total(), n: PED.size, ids: [...PED.keys()] }); contacto(); }
   else if (e.target.closest('[data-wa]')) contacto();
 });
 document.addEventListener('focusin', e => { if (e.target.matches('.cant input')) e.target.select(); });
