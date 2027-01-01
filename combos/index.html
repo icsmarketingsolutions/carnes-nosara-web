@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Combos parrilleros para el 31 — Carnes en Nosara</title>
+<title>Combos parrilleros — Carnes en Nosara</title>
 <meta name="description" content="Combos parrilleros con la carne ya adobada, para 6 a 20 personas. Se los llevamos congelados a su casa en Nosara y paga al recibir.">
 <link rel="canonical" href="https://carnesnosara.com/combos/">
 <meta property="og:url" content="https://carnesnosara.com/combos/">
-<meta property="og:title" content="¿Quién lleva la carne el 31? Combos parrilleros">
+<meta property="og:title" content="¿Quién lleva la carne? Combos parrilleros">
 <meta property="og:description" content="Con la carne ya adobada, para 6 a 20 personas. Entrega gratis en Nosara y paga al recibir.">
 <meta property="og:image" content="https://carnesnosara.com/combos/img/compartir.jpg">
 <meta name="theme-color" content="#A3121A">
@@ -70,17 +70,18 @@ footer{background:var(--rojo);color:var(--crema);text-align:center;padding:22px 
 </style>
 </head>
 <body>
-<div class="aviso">Última entrega del año: jueves 31 · Todo va congelado</div>
-<header><a class="logo" href="../">CARNES EN NOSARA</a><h1>¿Quién lleva<br><em>la carne el 31?</em></h1><p>Combos parrilleros con la carne ya adobada.<br>Cámbielos o agrégueles lo que quiera.<br>Entrega gratis en Nosara y paga al recibir.</p></header>
+<div class="aviso">Entrega gratis en Nosara · Todo va congelado</div>
+<header><a class="logo" href="../">CARNES EN NOSARA</a><h1>¿Quién lleva<br><em>la carne?</em></h1><p>Combos parrilleros con la carne ya adobada.<br>Cámbielos o agrégueles lo que quiera.<br>Entrega gratis en Nosara y paga al recibir.</p></header>
 <main id="combos"></main>
 <section class="mas" id="mas"><h2>¿Le cambiamos o agregamos algo?</h2><p>Estos son todos nuestros productos de hoy. Sume o quite a su gusto.</p><nav class="saltos" id="saltos" aria-label="Categorías"></nav><div id="grupos"></div></section>
 <section class="info"><h2>Antes de pedir</h2><ul>
 <li><b>El precio es aproximado.</b> Cada corte se cobra por kilo, así que el total se ajusta al peso final.</li>
-<li><b>Todo va congelado.</b> Para la noche del 31, recíbala el 29 o el 30 y pásela a la refri desde la noche antes.</li>
+<li><b>Todo va congelado.</b> Recíbala uno o dos días antes y pásela a la refri desde la noche anterior.</li>
 <li><b>Paga al recibir,</b> en efectivo o por SINPE.</li>
 <li><b>¿Quiere cambiar algo?</b> Escoja un combo y súmele o quítele cualquier producto de la lista.</li></ul></section>
 <footer>WhatsApp <a data-wa href="https://wa.me/50670712023?text=Hola%2C%20quiero%20preguntar%20por%20los%20combos%20parrilleros">7071-2023</a> · Nosara, Guanacaste</footer>
 <div id="barra" role="region" aria-label="Su pedido"><div><b id="bTot"></b><small id="bDet"></small></div><button type="button" id="bVaciar">Vaciar</button><a id="bEnviar" href="#" target="_blank" rel="noopener">Enviar pedido</a></div>
+<script src="../enviar.js"></script>
 <script>
 /* Combos de fin de año + todo el catálogo. Los productos y precios salen en vivo de la app; si no contesta, quedan los de los combos (26-dic-2026). */
 const API = window.CEN_API || 'https://kyuqzzxmsvczanfphgap.supabase.co/functions/v1/pedidos-web', VENCE = 12 * 36e5;
@@ -137,8 +138,8 @@ function barra() {
 function todo() { pintarCombos(); pintarProductos(); barra(); }
 function mandarALaApp(p) {
   ponerJ('cen-combos-porenviar', p);
-  fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas }), keepalive: true })
-    .then(r => { const q = leerJ('cen-combos-porenviar'); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-combos-porenviar', null); }).catch(() => {});
+  return fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas, telefono: p.telefono, ofertas: p.ofertas }), keepalive: true })
+    .then(r => { const q = leerJ('cen-combos-porenviar'); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-combos-porenviar', null); return r.ok; }).catch(() => false);
 }
 function reintentar() { const p = leerJ('cen-combos-porenviar'); if (!p) return; if (Date.now() - p.t > VENCE) ponerJ('cen-combos-porenviar', null); else mandarALaApp(p); }
 addEventListener('online', reintentar);
@@ -156,7 +157,10 @@ document.addEventListener('click', e => {
     if (!Object.keys(PED.q).length) { PED.c = []; pintarCombos(); }
     const h = $('[data-acc="' + p.id + '"]'); h.innerHTML = acciones(p); (h.querySelector('[data-m="' + d + '"]') || h.querySelector('button')).focus({ preventScroll: true }); barra();
   } else if (e.target.closest('#bVaciar')) { PED.q = {}; PED.c = []; ponerJ('cen-combos-clave', null); todo(); }
-  else if (e.target.closest('#bEnviar')) { const ls = lineas(); mandarALaApp({ clave: clave(), lineas: ls.map(([id, cant]) => ({ id, cant })), t: Date.now() }); medir('pedido', { valor: total(ls), n: ls.length, ids: ls.map(l => l[0]) }); }
+  else if (e.target.closest('#bEnviar')) {
+    e.preventDefault(); const ls = lineas(), k = clave(), valor = total(ls);
+    enviarPedido({ codigo: k.slice(0, 4).toUpperCase(), href: $('#bEnviar').href, enviar: d => mandarALaApp({ clave: k, lineas: ls.map(([id, cant]) => ({ id, cant })), ...d, t: Date.now() }), medir: () => medir('pedido', { valor, n: ls.length, ids: ls.map(l => l[0]) }) });
+  }
   else if (e.target.closest('[data-wa]')) medir('contacto');
 });
 todo(); reintentar();

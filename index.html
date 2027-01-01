@@ -64,7 +64,8 @@ h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.
 .hero h1 em{font-style:normal;color:var(--oro)}
 .hero p.lead{font-size:clamp(16px,2.2vw,19px);margin:16px 0 22px;max-width:30em;opacity:.95}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.hero .ctas .sec{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hero .ctas .ver{display:inline-flex;align-items:center;min-height:48px;background:var(--oro);color:var(--tinta);font-weight:700;font-size:17px;border-radius:999px;padding:8px 24px;text-decoration:none}
+.hero .ctas .sec{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}.hero .ctas .sec svg{width:18px;height:18px;fill:currentColor}
 .mosaico{display:grid;grid-template-columns:1fr 1fr;gap:10px;transform:rotate(-2deg)}
 .mosaico img{border-radius:14px;border:4px solid #fff;aspect-ratio:1;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .mosaico img:nth-child(2){transform:translateY(18px)}.mosaico img:nth-child(3){transform:translateY(-8px)}
@@ -151,7 +152,7 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 .confia{background:var(--oro);color:var(--tinta);font-family:Oswald;font-weight:700;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
 .confia .env{display:flex;justify-content:center;gap:6px 22px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;text-align:center}
 @media(max-width:430px){.confia{font-size:13px}.confia .env{gap:4px 12px;flex-wrap:nowrap;white-space:nowrap}}
-@media(max-width:820px){.mosaico{display:none}.hero .env{padding-top:22px;padding-bottom:24px}.hero .ctas .sec{display:none}.hero h1{font-size:44px}.hero p.lead{margin:10px 0 16px}section#productos{padding-top:28px}}
+@media(max-width:820px){.mosaico{display:none}.hero .env{padding-top:22px;padding-bottom:24px}.hero h1{font-size:44px}.hero p.lead{margin:10px 0 16px}section#productos{padding-top:28px}}
 .prod .foto img{cursor:zoom-in}
 .cinta.top{background:#1A1410;color:#F2B705}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px}
@@ -172,7 +173,7 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
   <div>
     <h1>Calidad y economía,<br><em>directo a su casa</em></h1>
     <p class="lead">Cerdo y res congelada. Pida por WhatsApp y se la llevamos con <b>envío express gratis</b>.</p>
-    <div class="ctas"><a class="wa" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Pedir por WhatsApp</a><a class="sec" href="#productos">Ver precios de hoy</a></div>
+    <div class="ctas"><a class="ver" href="#productos">Ver precios y pedir</a><a class="sec" data-wa href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Preguntar por WhatsApp</a></div>
   </div>
   <div class="mosaico" aria-hidden="true"><img src="fotos/bistec.webp" alt=""><img src="fotos/costilla-riblet.webp" alt=""><img src="fotos/posta.webp" alt=""><img src="fotos/pescuezo.webp" alt=""></div>
 </div></div>
@@ -202,6 +203,7 @@ footer p,footer li{font-size:14px;opacity:.85;list-style:none}
 <div class="carrito" id="carrito" role="region" aria-label="Su pedido"><div class="res"><b id="cTot"></b><small id="cDet"></small></div><button class="vaciar" id="cVaciar" type="button">Vaciar</button><a class="wa" id="cEnviar" href="#" target="_blank" rel="noopener">Enviar pedido</a></div>
 <a class="flota" data-wa href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg></a>
 
+<script src="enviar.js"></script>
 <script>
 /* Catálogo en vivo: sale directo de la app. Si no contesta, se usa la hoja de Google de respaldo. */
 const API = window.CEN_API || 'https://kyuqzzxmsvczanfphgap.supabase.co/functions/v1/pedidos-web';
@@ -279,7 +281,7 @@ function tarjeta(p) {
 }
 function total() { return Object.entries(PED).reduce((s, [id, q]) => { const p = PRODS.find(x => x.id === id); return s + (p ? precio(p) * q : 0); }, 0); }
 /* ---------- El pedido cae también en la app ----------
-   Al tocar «Enviar pedido» se abre WhatsApp como siempre y, a la vez, se manda el pedido a la app
+   Al enviar (ver enviar.js: pide el WhatsApp) se abre el chat y, a la vez, se manda el pedido a la app
    con el mismo código. Si la señal falla, queda anotado aquí y se reintenta al volver a la página:
    el mensaje de WhatsApp nunca depende de esto. */
 const leerJ = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -295,8 +297,8 @@ function clavePedido() {
 function nuevaClave() { CLAVE = null; ponerJ('cen-clave', null); }
 function mandarALaApp(p) {
   ponerJ('cen-porenviar', p);
-  fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas }), keepalive: true })
-    .then(r => { const q = leerJ('cen-porenviar', null); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-porenviar', null); }).catch(() => {});
+  return fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas, telefono: p.telefono, ofertas: p.ofertas }), keepalive: true })
+    .then(r => { const q = leerJ('cen-porenviar', null); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-porenviar', null); return r.ok; }).catch(() => false);
 }
 function reintentar() { const p = leerJ('cen-porenviar', null); if (!p) return; if (Date.now() - p.t > 12 * 36e5) ponerJ('cen-porenviar', null); else mandarALaApp(p); }
 window.addEventListener('online', reintentar);
@@ -322,7 +324,10 @@ document.addEventListener('click', e => {
     if (d > 0 && !q) medir('agregar', { id: p.id, nombre: p.nombre, valor: precio(p) * u.ini });
     pintar(); pintarCarrito(); return;
   }
-  if (e.target.closest('#cEnviar')) { mandarALaApp({ clave: clavePedido(), lineas: Object.entries(PED).map(([id, cant]) => ({ id, cant })), t: Date.now() }); medir('pedido', { valor: total(), n: Object.keys(PED).length, ids: Object.keys(PED) }); return; }
+  if (e.target.closest('#cEnviar')) {
+    e.preventDefault(); const clave = clavePedido(), lineas = Object.entries(PED).map(([id, cant]) => ({ id, cant })), valor = total();
+    enviarPedido({ codigo: clave.slice(0, 4).toUpperCase(), href: $('#cEnviar').href, enviar: d => mandarALaApp({ clave, lineas, ...d, t: Date.now() }), medir: () => medir('pedido', { valor, n: lineas.length, ids: lineas.map(l => l.id) }) }); return;
+  }
   if (e.target.closest('[data-wa]')) { medir('contacto'); return; }
   if (e.target.closest('#cVaciar')) { Object.keys(PED).forEach(k => delete PED[k]); nuevaClave(); pintar(); pintarCarrito(); }
 });

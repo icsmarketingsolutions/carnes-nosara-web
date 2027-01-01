@@ -195,6 +195,7 @@ footer small{font-size:12px;opacity:.75}
 </div></footer>
 
 <div class="pedido" id="pedido" role="region" aria-label="Su pedido"><div class="env"><div class="res" aria-live="polite"><b id="pTot"></b><span id="pDet"></span></div><button type="button" id="pVaciar">Vaciar</button><a class="wa" id="pEnviar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>Enviar pedido</a></div></div>
+<script src="../enviar.js"></script>
 <script>
 /* PRECIOS FIJOS (revisados con la app el 16-dic-2026). Si cambia uno en la app, cambiarlo aquí
    y en el anuncio de Meta. Para esconder un producto agotado, borrar su renglón.
@@ -290,8 +291,8 @@ function clavePedido() {
 }
 function mandarALaApp(p) {
   ponerJ('cen-neg-porenviar', p);
-  fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas }), keepalive: true })
-    .then(r => { const q = leerJ('cen-neg-porenviar'); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-neg-porenviar', null); }).catch(() => {});
+  return fetch(API, { method: 'POST', body: JSON.stringify({ clave: p.clave, lineas: p.lineas, telefono: p.telefono, ofertas: p.ofertas }), keepalive: true })
+    .then(r => { const q = leerJ('cen-neg-porenviar'); if ((r.ok || r.status === 400) && q && q.t === p.t) ponerJ('cen-neg-porenviar', null); return r.ok; }).catch(() => false);
 }
 function reintentar() { const p = leerJ('cen-neg-porenviar'); if (!p) return; if (Date.now() - p.t > VENCE) ponerJ('cen-neg-porenviar', null); else mandarALaApp(p); }
 addEventListener('online', reintentar);
@@ -322,7 +323,10 @@ document.addEventListener('click', e => {
     const { id, m } = b.dataset; poner(id, Math.max(0, (PED.get(id) || 0) + Number(m)));
     const acc = document.querySelector('[data-acc="' + id + '"]'); (acc.querySelector('[data-m="' + m + '"]') || acc.querySelector('button')).focus({ preventScroll: true });
   } else if (e.target.closest('#pVaciar')) { const ids = [...PED.keys()]; PED.clear(); CLAVE = null; ponerJ('cen-neg-clave', null); ids.forEach(botones); barra(); }
-  else if (e.target.closest('#pEnviar')) { mandarALaApp({ clave: clavePedido(), lineas: [...PED].map(([id, cant]) => ({ id, cant })), t: Date.now() }); medir('pedido', { valor: total(), n: PED.size, ids: [...PED.keys()] }); contacto(); }
+  else if (e.target.closest('#pEnviar')) {
+    e.preventDefault(); const clave = clavePedido(), lineas = [...PED].map(([id, cant]) => ({ id, cant })), valor = total();
+    enviarPedido({ codigo: clave.slice(0, 4).toUpperCase(), href: $('#pEnviar').href, enviar: d => mandarALaApp({ clave, lineas, ...d, t: Date.now() }), medir: () => { medir('pedido', { valor, n: lineas.length, ids: lineas.map(l => l.id) }); contacto(); } });
+  }
   else if (e.target.closest('[data-wa]')) contacto();
 });
 document.addEventListener('focusin', e => { if (e.target.matches('.cant input')) e.target.select(); });
